@@ -15,6 +15,15 @@
     <ProjectReference Include="../Nine/Nine.csproj" />
   </ItemGroup>
 
+  <!--
+    Not used directly. OpenIdConnect 10.0.16 still brings in version 10.0.2, which has a known vulnerability
+    (GHSA-jhxf-6qff-p2jg); a direct reference gives apps that install this package the patched one too.
+    Remove it once OpenIdConnect depends on 10.0.16 or later by itself.
+  -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="Nine.AspNetCore.Tests" />
   </ItemGroup>

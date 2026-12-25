@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1
+
+Security update of a dependency; no API or behaviour changes.
+
+- `9in.AspNetCore` on .NET 10 brought in `Microsoft.Bcl.Cryptography` 10.0.2, which has a known denial-of-service
+  vulnerability ([CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg)). It now requires the
+  patched 10.0.16, and `Microsoft.AspNetCore.Authentication.OpenIdConnect` 10.0.16. .NET 8 never used that package.
+- The same vulnerability is in the .NET 10 runtime itself, up to 10.0.15, which no NuGet package can fix: update
+  the runtime on your servers to 10.0.16 or later, and rebuild self-contained apps and container images.
+- `9in` has no dependencies and is unchanged; it is released with the same version number.
+
 ## 0.1.0
 
 First release: two NuGet packages for .NET 8 and .NET 10.
